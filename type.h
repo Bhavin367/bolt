@@ -2,8 +2,8 @@
 #include <string>
 #include <vector>
 
-constexpr int TAB_STOP = 8 ; 
-
+constexpr int TAB_STOP = 4 ; 
+                
 enum editorModes {
 EDITOR = 1050 ,
 INSERT ,

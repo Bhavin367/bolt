@@ -1,4 +1,6 @@
 #include "editor.h"
+#include "type.h"
+#include "utils.h"
 
 editorConfig E ;
 
@@ -188,11 +190,20 @@ void editorProcessKey(){
         editorMoveCursor(c) ; 
         break ; 
       
+      case 'w' : 
+      case 'b' : 
+        break ; 
+
       case 'i' :
         E.editorMode =  INSERT ;
         setStatusMessage(" --INSERT-- ");
         break;
-    
+  
+      case 'v' : 
+        E.editorMode = VISUAL ; 
+        setStatusMessage(" -- VISUAL --");
+        break ; 
+
       case ':' : 
         initCommandMode(); 
         break; 
@@ -260,7 +271,17 @@ void editorProcessKey(){
         editorInsertChar(c) ; 
         break ; 
     };
-  } 
+  }
+
+  else if (E.editorMode == VISUAL) {
+    switch (c) {
+      case '\x1b' : 
+        E.editorMode = EDITOR ; 
+        setStatusMessage(" ") ; 
+        break ; 
+    }; 
+  }
+
   else if (E.editorMode == COMMAND ){
     processCommand(c);
   };

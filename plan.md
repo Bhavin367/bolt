@@ -13,6 +13,7 @@
 
 - I gotta command manager which allows me to expand and add more commands easily yeeeeeeeeeeee
 - Added autopairing for brackes
+- Now editor allows to switch with files ( using :e )
 
 ### Next Stuff 
 
