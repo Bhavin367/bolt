@@ -1,4 +1,5 @@
 #pragma once
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -13,7 +14,8 @@ VISUAL ,
  
 struct erow {
   std::string chars ; 
-  size_t size() const{ return render.size(); } ; 
+  size_t size() const{ return render.size(); } ; // meh i used size everywhere its a mess to change now  
+  size_t csize() const { return chars.size() ;} ; 
   std::string render ;
 };
 
