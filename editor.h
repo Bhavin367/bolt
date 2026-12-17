@@ -11,7 +11,7 @@
 #include "render.h"
 #include <algorithm>
 #include "autopair.h"
-
+#include "visual.h"
 
 void getWinSize();
 

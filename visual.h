@@ -1,7 +1,7 @@
 #pragma once 
 #include "type.h"
 
-void initVisual();
+void initVisualMode();
 
 
 

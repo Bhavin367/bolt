@@ -50,6 +50,8 @@ void drawRows(std::string &ab){
   int y ; 
 
   for ( y = 0 ; y < E.screenrows ; ++y){
+    ab.append("\x1b[m");
+    ab.append("\x1b[K"); 
     int filerow = y + E.rowoff; // rowoff is essentially rows that are hidden  
     ab.append("\x1b[2m"); // faint mode for numberings  
     
@@ -60,7 +62,10 @@ void drawRows(std::string &ab){
     ab.append(rowNo) ; 
     ab.append("\x1b[m");
     ab.append("\x1b[K"); // clears one line 
-
+    
+    if (E.editorMode == VISUAL ){
+      ab.append("\x1b[48;2;38;79;120m");
+    };
     if ( E.numrows() &&  filerow < E.numrows()){
       int len = (int)E.rows[filerow].size() - E.coloff ; // apparently this guy was giving size_t we need INT  
       len = len <= 0 ? 0 : len ; 
@@ -70,6 +75,9 @@ void drawRows(std::string &ab){
     }
       ab += "\r\n"; 
   };
+
+  ab.append("\x1b[m");
+  ab.append("\x1b[K");
 };
 
 void drawStatusBar(std::string& ab){
@@ -123,7 +131,7 @@ void renderStyle(std::string &ab){
   if (E.editorMode == INSERT || E.editorMode == COMMAND){
     ab.append("\x1b[5 q");
   } 
-  else if ( E.editorMode == EDITOR ){
+  else if ( E.editorMode == EDITOR || E.editorMode == VISUAL){
     ab.append("\x1b[2 q");
   };
 
@@ -135,7 +143,8 @@ void refreshScreen(){
   std::string appendBuff ; 
 
   appendBuff.append("\x1b[?25l"); // hides cursor 
-  appendBuff.append("\x1b[H"); 
+  appendBuff.append("\x1b[H");
+
   drawRows(appendBuff);
   drawStatusBar(appendBuff);
   drawMessageBar(appendBuff); 

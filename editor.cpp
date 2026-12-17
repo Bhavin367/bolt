@@ -1,6 +1,4 @@
 #include "editor.h"
-#include "type.h"
-#include "utils.h"
 
 editorConfig E ;
 
@@ -200,7 +198,7 @@ void editorProcessKey(){
         break;
   
       case 'v' : 
-        E.editorMode = VISUAL ; 
+        initVisualMode(); 
         setStatusMessage(" -- VISUAL --");
         break ; 
 
